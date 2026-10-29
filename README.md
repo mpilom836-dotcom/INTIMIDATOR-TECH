@@ -45,3 +45,4 @@ Set `DEV_NUMBER=27845933163` (digits only) to configure the developer superuser.
 Deploy this repository as a **Web Service** using the included `render.yaml`. The `npm start` command starts the bot and the pairing site together on Render's single `PORT`; the public website is served from `/`. Set `OWNER_NUMBER` to your own WhatsApp number and `SESSION_ID` to your private session string in Render's environment settings. `DEV_NUMBER` defaults to `27845933163`. Never publish or share your session string.
 
 Developer-only commands: `.setbotname`, `.setfooter`, `.setpp` (alias for `.setppbot`). Other owner commands remain owner commands, and the configured developer can also use owner commands and bypass bot access modes.
+# Intimidator
