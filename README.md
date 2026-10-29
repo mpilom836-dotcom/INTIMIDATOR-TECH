@@ -46,3 +46,4 @@ Deploy this repository as a **Web Service** using the included `render.yaml`. Th
 
 Developer-only commands: `.setbotname`, `.setfooter`, `.setpp` (alias for `.setppbot`). Other owner commands remain owner commands, and the configured developer can also use owner commands and bypass bot access modes.
 # Intimidator
+# Intimidator
