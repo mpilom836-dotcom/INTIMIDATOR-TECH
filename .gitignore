@@ -1,0 +1,39 @@
+node_modules/
+.env
+session/
+temp_sessions/
+session-generator/temp_sessions/
+session_id.txt
+*.log
+data/*.json
+!data/.gitkeep
+bot_mode.json
+prefix_config.json
+bot_settings.json
+owner.json
+whitelist.json
+blocked_users.json
+auto_join_log.json
+
+# Secrets and credentials
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+creds.json
+auth_info_baileys/
+BaileysAuthInfo/
+session-*
+*.sqlite
+*.sqlite3
+*.db
+
+# Dependencies and generated files
+node_modules/
+
+# Keep the pairing website source tracked
+!session-generator/
+!session-generator/**

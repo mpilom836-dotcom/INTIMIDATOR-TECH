@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>𝐈𝗡𝐓𝗜𝐌𝗜𝗗𝐀𝗧𝗢𝐑 𝗠𝐃 · 𝐏𝗔𝐈𝗥𝗜𝐍𝐆 𝗖𝗢𝐍𝗦𝗢𝐋𝐄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Oswald', 'Orbitron', system-ui, sans-serif; font-size: 1.05rem; text-transform: none; font-kerning: normal; -webkit-font-smoothing: antialiased;
+    background: #070304;
+    color: #fff0f1;
+    display: flex; min-height: 100vh; align-items: center; justify-content: center;
+    margin: 0; padding: 1.5rem;
+    position: relative; overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,20,45,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,20,45,0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+    animation: drift 20s linear infinite;
+  }
+  @keyframes drift { from { background-position: 0 0; } to { background-position: 44px 44px; } }
+  .glow-a, .glow-b {
+    position: fixed; border-radius: 50%; z-index: 0; pointer-events: none;
+    filter: blur(10px);
+  }
+  .glow-a { top: -15%; left: -10%; width: 520px; height: 520px; background: radial-gradient(circle, rgba(255,0,35,0.22), transparent 70%); animation: pulse 6s ease-in-out infinite; }
+  .glow-b { bottom: -20%; right: -10%; width: 480px; height: 480px; background: radial-gradient(circle, rgba(255,25,45,0.15), transparent 70%); animation: pulse 7s ease-in-out infinite 1s; }
+  @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+  .wrap { position: relative; z-index: 1; max-width: 460px; width: 100%; }
+
+  .badge-wrap { text-align: center; margin-bottom: 18px; }
+  .badge-wrap img {
+    width: 108px; height: 108px; border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(255,35,55,0.65), 0 0 40px rgba(255,15,40,0.42);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .brand-title {
+    text-align: center;
+    font-family: 'Black Ops One', 'Cinzel Decorative', 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.55rem, 6vw, 1.95rem);
+    letter-spacing: 0.045em;
+    line-height: 1.25;
+    font-style: normal;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #ffffff, #fff0f1);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 30px rgba(255,25,45,0.28);
+  }
+  .brand-sub {
+    text-align: center;
+    font-family: 'Share Tech Mono', 'Orbitron', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    line-height: 1.7;
+    color: #b05a64;
+    margin-bottom: 22px;
+  }
+
+  .feature-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-bottom: 22px;
+  }
+  .feature-chip {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 10px 4px;
+    background: rgba(20,30,48,0.6);
+    border: 1px solid rgba(255,35,55,0.22);
+    border-radius: 10px;
+    font-size: 0.66rem;
+    font-family: 'Orbitron', 'Oswald', sans-serif;
+    color: #d18a91;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+  .feature-chip .fi { font-size: 1rem; }
+
+  .card {
+    background: rgba(10,15,26,0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,35,55,0.32);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 0 50px rgba(130,0,20,0.25), 0 30px 70px rgba(0,0,0,0.5);
+  }
+
+  .tagline { font-family: 'Orbitron', 'Oswald', sans-serif; font-weight: 500; text-align: center; color: #e2a0a7; font-size: 0.76rem; letter-spacing: .035em; line-height: 1.8; margin-bottom: 1.4rem; }
+
+  input {
+    width: 100%; padding: .85rem 1rem; border-radius: 10px;
+    border: 1px solid rgba(255,35,55,0.30);
+    background: #120608; color: #fff0f1; margin-bottom: .85rem; font-size: 1rem;
+  }
+  input:focus { outline: none; border-color: #ff263f; box-shadow: 0 0 0 3px rgba(255,35,55,0.18); }
+
+  button {
+    width: 100%; padding: .85rem; border-radius: 10px; border: none;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    transition: transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+    font-family: 'Orbitron', 'Oswald', sans-serif; letter-spacing: 0.035em; text-transform: uppercase;
+  }
+  button:active { transform: scale(0.98); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #ff5265, #b50820);
+    color: #190306;
+  }
+  .btn-primary:hover { box-shadow: 0 8px 26px rgba(255,20,45,0.45); }
+
+  .btn-ghost {
+    background: rgba(255,255,255,0.04);
+    color: #ffe3e6;
+    border: 1px solid rgba(255,35,55,0.38);
+    margin-top: 0.6rem;
+  }
+
+  .code {
+    font-family: 'Orbitron', monospace; font-size: 2rem; letter-spacing: 6px; user-select: all; text-align: center;
+    background: #120608; padding: 1.1rem; border-radius: 12px; margin: 1rem 0;
+    border: 1px solid rgba(255,35,55,0.38); color: #fff0f1; font-weight: 700;
+    animation: codeglow 2s ease-in-out infinite;
+  }
+  @keyframes codeglow {
+    0%,100% { box-shadow: 0 0 0 rgba(255,20,45,0); }
+    50% { box-shadow: 0 0 26px rgba(255,20,45,0.28); }
+  }
+
+  textarea {
+    width: 100%; height: 115px; background: #120608; color: #ff9aa5;
+    border: 1px solid rgba(255,35,55,0.30); border-radius: 10px; padding: .75rem;
+    font-size: .76rem; word-break: break-all; margin-bottom: .7rem;
+    font-family: 'Share Tech Mono', 'Orbitron', ui-monospace, monospace;
+  }
+
+  .muted { color: #c17b82; font-size: 0.95rem; line-height: 1.5; font-weight: 500; }
+  .tick { text-align:center; font-family:'Share Tech Mono',monospace; color:#b05a64; font-size:.8rem; margin:.2rem 0 .8rem; }
+  .step { display: none; }
+  .step.active { display: block; animation: fadeIn .35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .spinner {
+    width: 14px; height: 14px; border: 2px solid rgba(255,35,55,0.30);
+    border-top-color: #ff263f; border-radius: 50%; display: inline-block;
+    animation: spin .8s linear infinite; vertical-align: middle; margin-right: .4rem;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .repo-card {
+    margin-top: 1rem; padding: .9rem 1rem;
+    background: rgba(20,30,48,0.6);
+    border: 1px solid rgba(255,35,55,0.22);
+    border-radius: 10px;
+    font-size: 0.78rem;
+  }
+  .repo-card a { color: #ff586b; text-decoration: none; word-break: break-all; }
+  .repo-card a:hover { text-decoration: underline; }
+
+  .footer-tag {
+    text-align: center; margin-top: 1.4rem;
+    font-family: 'Cinzel Decorative', 'Orbitron', serif;
+    text-shadow: 0 0 16px rgba(255,25,45,0.22);
+    font-family: 'Share Tech Mono', 'Orbitron', ui-monospace, monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em; color: #b05a64;
+  }
+</style>
+</head>
+<body>
+<div class="glow-a"></div>
+<div class="glow-b"></div>
+
+<div class="wrap">
+  <div class="badge-wrap"><img src="assets/intimidator-badge.jpg" alt="Intimidator MD" /></div>
+  <div class="brand-title">𝐈𝗡𝐓𝗜𝐌𝗜𝐃𝐀𝗧𝐎𝐑 𝗠𝐃</div>
+  <div class="brand-sub">𝐌𝗔𝐅𝗜𝐀 𝗣𝐀𝐈𝗥𝗜𝐍𝐆 𝗖𝐎𝐍𝐒𝐎𝐋𝐄<br>⸸ 𝐏𝗢𝐖𝐄𝐑 · 𝐒𝗣𝐄𝐄𝐃 · 𝐂𝗢𝐍𝐓𝐑𝐎𝐋 ⸸</div>
+
+  <div class="feature-row">
+    <div class="feature-chip"><span class="fi">🔢</span>𝐏𝗔𝐈𝐑𝗜𝐍𝐆 𝗖𝐎𝐃𝐄</div>
+    <div class="feature-chip"><span class="fi">📱</span>𝐌𝗨𝐋𝐓𝗜-𝐃𝗘𝐕𝗜𝐂𝗘</div>
+    <div class="feature-chip"><span class="fi">⚡</span>𝐅𝗔𝐒𝐓 · 𝐒𝗧𝐀𝐁𝐋𝗘</div>
+    <div class="feature-chip"><span class="fi">🛡️</span>𝐋𝗢𝐂𝐊𝗘𝐃 𝗗𝐎𝗪𝐍</div>
+    <div class="feature-chip"><span class="fi">🌐</span>𝐖𝗘𝐁 𝗖𝐎𝐍𝐒𝗢𝐋𝗘</div>
+    <div class="feature-chip"><span class="fi">🔓</span>𝐁𝗨𝐈𝐋𝐓 𝗙𝐎𝐑 𝐏𝗢𝐖𝐄𝐑</div>
+  </div>
+
+  <div class="card">
+    <div id="step-phone" class="step active">
+      <p class="tagline">𝐄𝗡𝐓𝗘𝐑 𝗬𝐎𝐔𝗥 𝐍𝗨𝐌𝐁𝐄𝐑 𝗪𝐈𝐓𝐇 𝐂𝗢𝐔𝐍𝐓𝐑𝗬 𝐂𝗢𝐃𝐄. 𝐂𝗟𝐀𝐈𝐌 𝗬𝐎𝐔𝗥 𝐀𝗖𝐂𝗘𝐒𝐒.</p>
+      <input id="phone" placeholder="27691234567" inputmode="numeric" />
+      <button id="btn-request" class="btn-primary">𝐆𝗘𝐍𝐄𝐑𝐀𝐓𝐄 𝗣𝐀𝐈𝐑𝗜𝐍𝐆 𝗖𝐎𝐃𝐄</button>
+      <p id="err-phone" class="muted" style="color:#ff8080"></p>
+    </div>
+
+    <div id="step-wait" class="step">
+      <p class="muted" style="text-align:center"><span class="spinner"></span>Connecting to WhatsApp, generating your code...</p>
+    </div>
+
+    <div id="step-code" class="step">
+      <p class="muted">Open WhatsApp → Linked Devices → Link a Device → <b>Link with phone number instead</b>, then enter this code:</p>
+      <div class="code" id="pair-code">----</div>
+      <div class="tick" id="code-tick"></div>
+      <button id="btn-copy-code" class="btn-ghost" style="margin-top:0">📋 Copy code</button>
+      <p class="muted" style="margin-top:.8rem"><span class="spinner"></span>Waiting for you to enter it. If the code changes here, use the newest one.</p>
+    </div>
+
+    <div id="step-done" class="step">
+      <p class="muted">✅ Linked! Copy this session string into your bot's <code>SESSION_ID</code>:</p>
+      <textarea id="session-out" readonly></textarea>
+      <button id="btn-copy" class="btn-primary">📋 Copy to clipboard</button>
+      <div class="repo-card" id="repo-card" style="display:none">
+        📦 <a id="repo-link" href="#" target="_blank" rel="noopener">Repo</a>
+      </div>
+      <p class="muted" style="margin-top:.8rem">Keep this private — it's full access to this WhatsApp account. Also sent to your own WhatsApp inbox.</p>
+    </div>
+
+    <div id="step-error" class="step">
+      <p style="color:#ff8080" id="err-msg"></p>
+      <button id="btn-retry" class="btn-ghost">Try again</button>
+    </div>
+  </div>
+
+  <div class="footer-tag">♛ 𝐈𝗡𝐓𝗜𝐌𝗜𝐃𝐀𝗧𝐎𝐑 𝗠𝐃 ♛<br><span style="font-family:'Share Tech Mono',monospace;letter-spacing:.12em">𝐑𝗘𝐒𝐏𝗘𝐂𝐓 𝗜𝐒 𝐄𝗔𝐑𝐍𝐄𝐃 · 𝐏𝗢𝐖𝐄𝐑 𝗜𝐒 𝐏𝗥𝗢𝐕𝐄𝐍</span></div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+document.getElementById('btn-request').addEventListener('click', async () => {
+  const phone = document.getElementById('phone').value.replace(/[^0-9]/g, '').replace(/^0+/, '');
+  const errEl = document.getElementById('err-phone');
+  errEl.textContent = '';
+  if (!/^[0-9]{8,15}$/.test(phone)) {
+    errEl.textContent = 'Enter a valid number with country code, digits only.';
+    return;
+  }
+  document.getElementById('btn-request').disabled = true;
+  try {
+    const res = await fetch('/api/request-code', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    show('step-wait');
+    poll(data.sessionKey);
+  } catch (e) {
+    document.getElementById('err-msg').textContent = e.message;
+    show('step-error');
+  }
+});
+
+document.getElementById('btn-retry').addEventListener('click', () => {
+  document.getElementById('btn-request').disabled = false;
+  show('step-phone');
+});
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  ta.remove(); return ok;
+}
+function flash(btn, msg) { const o = btn.textContent; btn.textContent = msg; setTimeout(() => { btn.textContent = o; }, 1500); }
+document.getElementById('btn-copy').addEventListener('click', async () => {
+  const ok = await copyText(document.getElementById('session-out').value);
+  flash(document.getElementById('btn-copy'), ok ? '✅ Copied!' : 'Press & hold to copy');
+});
+document.getElementById('btn-copy-code').addEventListener('click', async () => {
+  const ok = await copyText(document.getElementById('pair-code').textContent.replace(/-/g, ''));
+  flash(document.getElementById('btn-copy-code'), ok ? '✅ Copied!' : 'Select the code to copy');
+});
+
+let codeShownAt = 0;
+setInterval(() => {
+  const el = document.getElementById('code-tick');
+  if (!codeShownAt || !el) return;
+  const left = Math.max(0, 180 - Math.floor((Date.now() - codeShownAt) / 1000));
+  el.textContent = left > 0 ? 'Code valid for about ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') : 'Code may have expired — tap Try again if it fails';
+}, 1000);
+
+function poll(sessionKey) {
+  let misses = 0;
+  const interval = setInterval(async () => {
+    try {
+      const res = await fetch('/api/status/' + sessionKey);
+      if (!res.ok) {
+        misses++;
+        if (misses > 3) {
+          clearInterval(interval);
+          let msg = 'Lost track of this session — it may have expired.';
+          try { const errData = await res.json(); if (errData.error) msg = errData.error; } catch {}
+          document.getElementById('err-msg').textContent = msg;
+          show('step-error');
+        }
+        return;
+      }
+      misses = 0;
+      const data = await res.json();
+      if (data.status === 'code' && data.code) {
+        if (document.getElementById('pair-code').textContent !== data.code) {
+          document.getElementById('pair-code').textContent = data.code;
+          codeShownAt = Date.now() - (data.codeAgeMs || 0);
+        }
+        show('step-code');
+      } else if (data.status === 'connecting' && !data.code) {
+        // socket restarted — the old code is dead, wait for the fresh one
+        show('step-wait');
+      } else if (data.status === 'connected') {
+        clearInterval(interval);
+        document.getElementById('session-out').value = data.sessionId;
+        if (data.repoUrl) {
+          document.getElementById('repo-link').href = data.repoUrl;
+          document.getElementById('repo-link').textContent = data.repoUrl;
+          document.getElementById('repo-card').style.display = 'block';
+        }
+        show('step-done');
+      } else if (data.status === 'error' || data.status === 'closed') {
+        clearInterval(interval);
+        document.getElementById('err-msg').textContent = data.error || 'Connection closed before linking finished.';
+        show('step-error');
+      }
+    } catch {
+      // transient network hiccup — keep polling
+    }
+  }, 2000);
+}
+</script>
+</body>
+</html>
